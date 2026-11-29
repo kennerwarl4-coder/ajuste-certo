@@ -171,15 +171,13 @@ section{position:relative;padding:72px 0}
 
 /* ============ HERO ============ */
 .hero{padding:22px 0 84px;overflow:hidden}
-.topo-logo{display:flex;justify-content:center;margin-bottom:16px}
-.topo-logo img{width:clamp(190px,56vw,280px);height:auto}
 .hero-grade{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"texto" "visual" "acoes";gap:0;align-items:center}
 .hero-texto{grid-area:texto;text-align:center}
 .hero-visual{grid-area:visual;position:relative;width:100%;max-width:520px;margin:18px auto 0}
 .hero-acoes{grid-area:acoes;text-align:center}
-.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;color:var(--marinho);margin-top:14px;display:flex;align-items:center;justify-content:center;gap:.08em}
-.hero h1 .n18{font-style:italic;font-stretch:80%;color:var(--vermelho);font-size:clamp(76px,22vw,176px);line-height:.78;letter-spacing:-.05em;text-shadow:0 5px 0 var(--vinho-esc);padding-right:.04em}
-.hero h1 .resto{font-stretch:62%;font-size:clamp(38px,11vw,82px);line-height:.88;text-align:left;letter-spacing:-.01em}
+.hero h1{font-family:var(--display);font-weight:900;font-stretch:64%;text-transform:uppercase;color:var(--marinho);margin-top:16px;font-size:clamp(46px,12.6vw,86px);line-height:.9;letter-spacing:-.005em;text-wrap:balance}
+.hero h1 .cost{color:var(--vermelho);text-decoration:underline dashed var(--vermelho);text-decoration-thickness:.06em;text-underline-offset:.14em;text-shadow:0 3px 0 rgba(105,10,15,.22)}
+.hero .faixa b{color:var(--amarelo);font-size:1.12em}
 .hero .faixa{font-size:clamp(19px,5.2vw,31px);margin-top:16px;transform:rotate(-1deg);max-width:15em}
 .hero .sub{margin-top:16px}
 .hero-visual img{width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(120,70,0,.35))}
@@ -373,6 +371,117 @@ dialog::backdrop{background:rgba(12,21,64,.78)}
 #dlgZoom img{width:100%;height:auto;border-radius:10px}
 
 
+/* =====================================================================
+   CAMADA COSTURA: pesponto, fita métrica, etiquetas, kraft e jeans
+   (fica por cima do estilo base; o hero não muda)
+   ===================================================================== */
+:root{
+  --kraft:#DDBF8C;
+  --kraft-esc:#B8945A;
+  --kraft-txt:#3A2A14;
+  --linha-ouro:#E3A63B;
+  --ponto:1.6px dashed;
+}
+
+/* fundos: papel de molde (creme) e jeans (marinho) */
+.fundo-creme{background-color:var(--creme);background-image:
+  linear-gradient(rgba(158,18,24,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(158,18,24,.07) 1px,transparent 1px),
+  linear-gradient(rgba(20,33,90,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(20,33,90,.035) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.fundo-marinho{background:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px),
+  repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px),
+  radial-gradient(ellipse at 50% 0%,#2A3D8A 0%,var(--marinho) 65%)}
+.fundo-marinho::before,.fundo-marinho::after{content:"";position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--linha-ouro);opacity:.85;pointer-events:none}
+.fundo-marinho::before{top:12px}
+.fundo-marinho::after{bottom:12px}
+
+/* pesponto nos cartões */
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:7px;border:var(--ponto) rgba(20,33,90,.2);border-radius:calc(var(--raio) - 6px);pointer-events:none;z-index:2}
+.conserto::after{display:none}
+.conserto .info{position:relative}
+.conserto .info::before{content:"";position:absolute;left:10px;right:10px;top:0;border-top:var(--ponto) rgba(20,33,90,.22)}
+.expert::after{border-color:rgba(20,33,90,.16)}
+
+/* faixas vermelhas costuradas (fora do hero) */
+main>section:not(.hero) .faixa{position:relative}
+main>section:not(.hero) .faixa::after{content:"";position:absolute;inset:4px;border:var(--ponto) rgba(255,255,255,.6);border-radius:8px;pointer-events:none}
+
+/* botão: pesponto por dentro, ícone de download continua */
+.btn::before{content:"";position:absolute;inset:5px;border:var(--ponto) rgba(255,255,255,.5);border-radius:999px;pointer-events:none}
+
+/* etiqueta de roupa (kicker) */
+.kicker{border-radius:4px;padding:8px 18px 8px 16px;box-shadow:0 2px 0 rgba(20,33,90,.12),0 6px 14px -8px rgba(20,33,90,.4);position:relative}
+.kicker::before,.kicker::after{content:"";position:absolute;top:4px;bottom:4px;border-left:var(--ponto) rgba(158,18,24,.45)}
+.kicker::before{left:5px}
+.kicker::after{right:5px}
+.kicker.esc::before,.kicker.esc::after{border-color:rgba(255,210,46,.55)}
+
+/* números = botões de costura */
+.num{box-shadow:inset 0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 4px rgba(0,0,0,.12),inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 3px #fff,0 3px 6px rgba(20,33,90,.25)}
+.ck{box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.15)}
+
+/* ticker = fita métrica */
+.ticker{background:
+  repeating-linear-gradient(90deg,var(--marinho) 0 2px,transparent 2px 60px) 0 0/100% 13px no-repeat,
+  repeating-linear-gradient(90deg,var(--marinho) 0 1.5px,transparent 1.5px 12px) 0 0/100% 7px no-repeat,
+  linear-gradient(180deg,#FFDB4D,#F2C21B);
+  color:var(--marinho);border-top:0;border-bottom:3px solid var(--amarelo-esc);padding:20px 0 10px;box-shadow:0 12px 22px -10px rgba(120,80,0,.5)}
+.ticker li::after{content:"✂";color:var(--vermelho);font-size:17px}
+
+/* preço do conserto = tag de papel kraft */
+.preco-chip{position:relative;color:var(--kraft-txt);background:var(--kraft);border-radius:3px 6px 6px 3px;padding:4px 10px 4px 20px;
+  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
+.preco-chip::before{content:"";position:absolute;left:7px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--kraft-esc)}
+.preco-chip small{color:rgba(58,42,20,.75)}
+
+/* "+95 consertos" = remendo de jeans */
+.mais12{background:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),var(--marinho);
+  position:relative}
+.mais12::after{content:"";position:absolute;inset:5px;border:2px dashed var(--linha-ouro);border-radius:10px;pointer-events:none}
+
+/* conta: itens costurados */
+.paga-item{position:relative}
+.paga-item::after{content:"";position:absolute;inset:4px;border:var(--ponto) rgba(255,255,255,.5);border-radius:12px;pointer-events:none}
+
+/* "em cada conserto" = molde marcado com giz */
+.cada{border:0;background:
+  linear-gradient(rgba(20,33,90,.05) 1px,transparent 1px) 0 0/100% 22px,#FFFDF6}
+.cada::after{border:2px dashed rgba(158,18,24,.35)}
+
+/* modelo de mensagem: alfinete no canto */
+.msg-modelo{border-style:dashed;border-color:rgba(158,18,24,.4)}
+.msg-modelo::after{content:"";position:absolute;right:16px;top:-9px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF6B6B,var(--vermelho) 60%,var(--vinho));box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.msg-modelo::before{content:"";position:absolute;right:22px;top:2px;width:2px;height:30px;background:linear-gradient(#C9CED8,#8A92A3);transform:rotate(28deg);transform-origin:top;border-radius:2px}
+
+/* oferta: card original, sem pesponto */
+.oferta::after,.oferta .btn::before{display:none}
+
+/* hero: mesma linguagem de costura */
+.aviso-topo{border-bottom:0;box-shadow:inset 0 -3px 0 var(--amarelo);position:relative}
+.aviso-topo::after{content:"";position:absolute;left:0;right:0;bottom:7px;border-top:var(--ponto) rgba(255,210,46,.55)}
+.hero .faixa{position:relative}
+.hero .faixa::after{content:"";position:absolute;inset:4px;border:var(--ponto) rgba(255,255,255,.6);border-radius:8px;pointer-events:none}
+.pilula{position:relative}
+.pilula::after{content:"";position:absolute;inset:5px;border:var(--ponto) rgba(20,33,90,.2);border-radius:11px;pointer-events:none}
+.hero-visual .selo::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(255,255,255,.55);border-radius:50%;pointer-events:none}
+
+/* garantia = etiqueta de lavagem */
+.garantia-box{background:repeating-linear-gradient(90deg,#FBF8F0 0 3px,#F1ECE0 3px 4px);border-radius:4px;transform:rotate(-.6deg);
+  box-shadow:0 2px 0 rgba(0,0,0,.06),0 24px 40px -18px rgba(90,60,10,.5);padding-top:44px}
+.garantia-box::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:#EFE8D8;border-bottom:1px solid rgba(0,0,0,.08);border-radius:4px 4px 0 0}
+.garantia-box::after{inset:auto 20px auto 20px;top:14px;height:0;border:0;border-top:2.5px dashed var(--vermelho);border-radius:0;opacity:.8}
+.cuidados{display:flex;gap:14px;align-items:center;margin:0 0 12px;color:var(--marinho)}
+.cuidados svg{width:30px;height:30px}
+
+/* FAQ costurado ao abrir */
+.faq details{position:relative}
+.faq details[open]{border-style:dashed;border-color:var(--vermelho)}
+
 /* ============ telas maiores ============ */
 @media (min-width:640px){
   .wrap{padding:0 32px}
@@ -404,11 +513,11 @@ dialog::backdrop{background:rgba(12,21,64,.78)}
 }
 @media (min-width:980px){
   .hero{padding:26px 0 104px}
-  .topo-logo{margin-bottom:6px}
   .hero-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"texto visual" "acoes visual";column-gap:40px;align-items:start}
   .hero-texto,.hero-acoes{text-align:left}
+  .hero h1{font-size:62px}
+  .hero .faixa{font-size:26px}
   .hero-texto{align-self:end}
-  .hero h1{justify-content:flex-start}
   .hero-visual{max-width:none;margin:0 -24px 0 0;align-self:center}
   .hero-visual .selo{width:170px;font-size:170px;right:0;bottom:6%}
   .hero-acoes .lead{margin:20px 0 22px}
@@ -461,11 +570,6 @@ src="https://www.facebook.com/tr?id=2596348494219750&ev=PageView&noscript=1"
 <script src="https://hightrack-gilt.vercel.app/utms.js" async></script>
 </head>
 <body>
-<!-- Meta Pixel (noscript) -->
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2455920631826658&ev=PageView&noscript=1"
-/></noscript>
-
 <!-- ======== ícones ======== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -484,14 +588,12 @@ src="https://www.facebook.com/tr?id=2455920631826658&ev=PageView&noscript=1"
 <!-- ============ 1. HERO ============ -->
 <section class="hero fundo-sol" id="topo">
   <div class="wrap">
-    <header class="topo-logo">
-      <picture><source type="image/avif" srcset="assets/img/logo-560.avif 560w"><img src="assets/img/logo-560.webp" srcset="assets/img/logo-560.webp 560w" width="560" height="172" alt="Ajuste Certo · Consertos ilustrados"></picture>
-    </header>
     <div class="hero-grade">
       <div class="hero-texto">
-        <h1><span class="n18">101</span><span class="resto">Consertos<br>ilustrados</span></h1>
-        <span class="faixa">Para começar sua renda extra com costura</span>
-        <p class="sub raios">Passo a passo na máquina de casa</p>
+        <span class="kicker"><i></i>Pack digital · acesso imediato</span>
+        <h1>Comece sua renda extra com <span class="cost">consertos de roupa</span></h1>
+        <span class="faixa"><b>101</b> consertos ilustrados passo a passo</span>
+        <p class="sub raios">Na máquina que você já tem</p>
       </div>
 
       <div class="hero-visual">
@@ -755,6 +857,7 @@ src="https://www.facebook.com/tr?id=2455920631826658&ev=PageView&noscript=1"
         </svg>
       </div>
       <div>
+        <p class="cuidados" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 9c2 2 4 2 6 0s4-2 6 0 4 2 6 0 4-2 6 0l-3 17H7z"/><text x="16" y="23" text-anchor="middle" fill="currentColor" stroke="none" style="font:900 10px Nunito,sans-serif">7</text></svg><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 5l12 21H4z"/></svg><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 24h23c0-7-4-12-11-12H11l-3 4H5z"/><circle cx="17" cy="19" r="1.3" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="10"/></svg></p>
         <h2 class="tit">Risco zero: <span class="v">7 dias de garantia</span></h2>
         <p class="lead">Baixe o pack, teste na sua máquina e confira cada página. Se achar que não é para você, mande um e-mail em até 7 dias e devolvemos 100% do valor. Sem perguntas e sem burocracia.</p>
         <p class="assina"><picture><source type="image/avif" srcset="assets/img/avatar-120.avif 120w"><img src="assets/img/avatar-120.webp" srcset="assets/img/avatar-120.webp 120w" width="120" height="120" alt="" data-expert-alt loading="lazy" decoding="async"></picture><span><b data-expert="assinatura">Karina Eduarda</b><small>autora do Ajuste Certo</small></span></p>
