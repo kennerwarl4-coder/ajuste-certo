@@ -898,9 +898,7 @@ const EXPERT = {
     document.documentElement.classList.add('cv-off');
     requestAnimationFrame(() => document.getElementById('preco').scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }));
-  document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', () => {
-    if (window.fbq) fbq('track', 'InitiateCheckout', { value: 19.90, currency: 'BRL' });
-  }));
+  // InitiateCheckout é disparado pelo script da HighTrack (com eventID para deduplicar com o servidor)
 
   // rodapé
   $('#fRazao').textContent = CONFIG.razaoSocial;
